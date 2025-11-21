@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc mừng sinh nhật!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: #fce4ec;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #d81b60;
+      margin-bottom: 20px;
+    }
+
+    #passwordContainer input[type="password"] {
+      padding: 10px 15px;
+      font-size: 1.2rem;
+      border-radius: 5px;
+      border: 2px solid #d81b60;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    #passwordContainer button {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      background-color: #d81b60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #passwordContainer button:hover {
+      background-color: #ad1457;
+    }
+
+    #message, #error {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      display: none;
+      line-height: 1.6;
+    }
+
+    #message {
+      color: #880e4f;
+      white-space: pre-wrap;
+    }
+
+    #error {
+      color: red;
+    }
+
+    .firework {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chúc mừng sinh nhật em iu 💖</h1>
+
+  <div id="passwordContainer">
+    <p>Nhập một ngày đặc biệt để mở lời chúc 💖</p>
+    <input type="password" id="password" placeholder="Nhập ngày đặc biệt">
+    <br>
+    <button onclick="checkPassword()">Mở lời chúc</button>
+    <div id="error"></div>
+  </div>
+
+  <div id="message"></div>
+
+  <!-- Nhạc nền piano chúc mừng sinh nhật -->
+  <audio id="bgMusic" loop>
+    <source src="music/cmsn.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const correctPassword = "1102"; // mật khẩu ngày đặc biệt
+    const fullMessage = `Chúc mừng sinh nhật em, cô gái đặc biệt của anh, ngày sinh nhật thật rực rỡ và ngập tràn niềm vui. Anh biết rằng đôi khi mình chưa hoàn hảo, vẫn hay khó chịu, to tiếng, và làm em buồn vì những chuyện không đáng có. Nhưng anh muốn em biết rằng mọi lời nói hay cử chỉ đó đều không làm giảm đi tình cảm anh dành cho em. Năm nay, anh mong sẽ học cách kiên nhẫn hơn, biết lắng nghe và trân trọng em nhiều hơn. Anh hy vọng chúng ta sẽ vượt qua những hiểu lầm nhỏ, cùng nhau cười nhiều hơn, yêu thương nhiều hơn, và tạo nên thật nhiều kỷ niệm đẹp bên nhau. Em là người anh yêu và muốn bảo vệ, và dù có bất cứ chuyện gì xảy ra, anh luôn mong em hạnh phúc, luôn mỉm cười và cảm thấy được yêu thương. Chúc em một tuổi mới thật tươi đẹp, may mắn và ngập tràn yêu thương – từ anh, người luôn yêu em hết lòng. ❤️`;
+
+    let attempt = 0; // đếm số lần nhập sai
+
+    function checkPassword() {
+      const input = document.getElementById('password').value;
+      const errorDiv = document.getElementById('error');
+      const passwordContainer = document.getElementById('passwordContainer');
+
+      if(input === correctPassword){
+        passwordContainer.style.display = 'none';
+        errorDiv.style.display = 'none';
+        typeMessage(fullMessage, document.getElementById('message'));
+        startFireworks();
+        document.getElementById('bgMusic').play();
+      } else {
+        attempt++;
+        errorDiv.style.display = 'block';
+        if(attempt === 1){
+          errorDiv.innerHTML = "Cũng là ngày đặc biệt ấy, nhưng không phải pass, nhập lại ik!!! :D";
+        } else if(attempt === 2){
+          errorDiv.innerHTML = "Sai nữa roài 😢";
+        } else {
+          errorDiv.innerHTML = "Gợi ý nè: Ngày mình gặp nhau!!! (4 số thôi)";
+        }
+      }
+    }
+
+    // Hiệu ứng chữ nhảy ra dần dần (chậm)
+    function typeMessage(message, element) {
+      element.style.display = 'block';
+      let index = 0;
+      const speed = 50; // 50ms mỗi chữ
+      function type() {
+        if(index < message.length) {
+          element.innerHTML += message.charAt(index);
+          index++;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+
+    // Hiệu ứng pháo hoa đơn giản
+    function startFireworks() {
+      for(let i = 0; i < 30; i++){
+        const firework = document.createElement('div');
+        firework.classList.add('firework');
+        firework.style.width = firework.style.height = Math.random() * 10 + 5 + 'px';
+        firework.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+        firework.style.left = Math.random() * window.innerWidth + 'px';
+        firework.style.top = Math.random() * window.innerHeight + 'px';
+        document.body.appendChild(firework);
+
+        setTimeout(() => firework.remove(), 2000);
+      }
+    }
+  </script>
+</body>
+</html>
